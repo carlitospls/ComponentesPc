@@ -1,0 +1,59 @@
+/* Multimedia (RA4): portada con vídeo, sonido de la cesta y créditos */
+
+// Portada: texto a la izquierda y vídeo a la derecha (en móvil, uno debajo del otro)
+.portada {
+  padding: 2rem 0 1rem;
+}
+
+.portada__titulo {
+  font-size: 2rem;
+
+  @include desde(992px) {
+    font-size: 2.75rem;
+  }
+}
+
+.portada__texto {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+// El vídeo ocupa toda su columna y mantiene el 16:9 gracias a width y height del HTML
+.portada__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid $marino;
+  @include sombra-dura($marino);
+}
+
+.portada__pie {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+// Bloque del sonido al final del panel de la cesta
+.panel__sonido {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid $marino;
+}
+
+.panel__audio {
+  display: block;
+  width: 100%;
+}
+
+.panel__ayuda {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+// Línea de créditos de las licencias en el pie
+.pie__creditos {
+  font-size: 0.8rem;
+
+  a {
+    color: inherit;
+  }
+}

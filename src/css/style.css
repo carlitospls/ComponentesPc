@@ -177,3 +177,58 @@ h3 {
   background-color: #FF4500;
   border-color: #FF4500;
 }
+
+/* Multimedia (RA4): portada con vídeo, sonido de la cesta y créditos */
+.portada {
+  padding: 2rem 0 1rem;
+}
+
+.portada__titulo {
+  font-size: 2rem;
+}
+@media (min-width: 992px) {
+  .portada__titulo {
+    font-size: 2.75rem;
+  }
+}
+
+.portada__texto {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+.portada__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #0A192F;
+  box-shadow: 6px 6px 0 #0A192F;
+}
+
+.portada__pie {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.panel__sonido {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #0A192F;
+}
+
+.panel__audio {
+  display: block;
+  width: 100%;
+}
+
+.panel__ayuda {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.pie__creditos {
+  font-size: 0.8rem;
+}
+.pie__creditos a {
+  color: inherit;
+}

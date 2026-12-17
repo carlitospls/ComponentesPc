@@ -26,7 +26,7 @@
       </button>
 
       <a class="cabecera__logo" href="index.html" aria-label="ComponentesPC">
-        <img src="img/iconos/logo.svg" alt="" height="36" class="align-middle">
+        <img src="media/img/logo.svg" alt="" height="36" class="align-middle">
         <span class="d-none d-md-inline">ComponentesPC</span>
       </a>
 
@@ -80,61 +80,139 @@
       </ul>
       <p class="mt-auto">Total a pagar: <strong id="total-cesta">0,00 €</strong></p>
       <a class="boton-contorno" href="registro.html">Finalizar compra</a>
+
+      <!-- Sonido de aviso de la cesta (RA4). Es el mismo <audio> que suena al añadir un producto,
+           así que con sus controles el usuario lo escucha, le baja el volumen o lo silencia.
+           OGG (Vorbis) primero y MP3 de respaldo para los navegadores que no admitan OGG. -->
+      <div class="panel__sonido">
+        <p class="mb-2"><i class="bi bi-volume-up" aria-hidden="true"></i> Sonido al añadir productos</p>
+        <audio id="sonido-cesta" class="panel__audio" controls preload="auto">
+          <source src="media/audio/cesta.ogg" type="audio/ogg">
+          <source src="media/audio/cesta.mp3" type="audio/mpeg">
+          Tu navegador no puede reproducir este audio.
+        </audio>
+        <p class="panel__ayuda mb-0">Pruébalo aquí. Si le bajas el volumen o lo silencias, así sonará al añadir algo a la cesta.</p>
+      </div>
     </div>
   </div>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="container">
-    <section>
-      <h1 class="titulo-seccion"><i class="bi bi-chevron-left" aria-hidden="true"></i> Ofertas</h1>
 
-      <!-- Rejilla de 12 columnas: 1 tarjeta por fila en móvil, 2 en tablet, 3 en escritorio -->
+    <!-- PORTADA (RA4): presenta la tienda con un vídeo de hardware por dentro -->
+    <section class="portada" aria-labelledby="titulo-portada">
+      <div class="row g-4 align-items-center">
+
+        <div class="col-12 col-lg-5">
+          <h1 class="portada__titulo" id="titulo-portada">Monta tu PC pieza a pieza</h1>
+          <p class="portada__texto">Componentes, periféricos y software al mejor precio. Conoce lo que hay dentro de tu ordenador antes de comprarlo.</p>
+          <a class="btn btn-primary" href="#ofertas">Ver ofertas</a>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <figure class="mb-0">
+            <!-- El navegador prueba los <source> en orden: WebM (VP9) pesa menos y va primero;
+                 si no lo admite, usa el MP4 (H.264).
+                 Arranca solo y en bucle; para el autoplay es obligatorio muted y no tiene pista de audio.
+                 controls deja pausarlo (un vídeo en movimiento debe poder pararse) o verlo a pantalla completa.
+                 playsinline evita que el iPhone lo abra a pantalla completa. -->
+            <video class="portada__video" controls autoplay muted loop playsinline
+                   poster="media/video/hero-poster.jpg" width="1280" height="720">
+              <source src="media/video/hero.webm" type="video/webm">
+              <source src="media/video/hero.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este vídeo.
+            </video>
+            <figcaption class="portada__pie">Un disco duro desmontado pieza a pieza.</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ofertas">
+      <h2 class="titulo-seccion"><i class="bi bi-chevron-left" aria-hidden="true"></i> Ofertas</h2>
+
+      <!-- Rejilla de 12 columnas: 1 tarjeta por fila en móvil, 2 en tablet, 3 en escritorio.
+           <picture>: el navegador coge el WebP si lo entiende y, si no, el JPG del <img>.
+           srcset + sizes: le digo qué anchos tengo (400 y 800 px) y cuánto ocupa la tarjeta,
+           y el navegador elige el que necesita según la pantalla (un móvil no baja el de 800 px). -->
       <div class="row g-4">
 
         <div class="col-12 col-md-6 col-lg-4">
           <article class="tarjeta">
-            <img class="tarjeta__imagen" src="img/productos/tarjeta-grafica.svg" alt="Tarjeta gráfica Nvidia RTX 4060" width="400" height="300">
+            <picture>
+              <source type="image/webp"
+                      srcset="media/img/gpu-400.webp 400w, media/img/gpu.webp 800w"
+                      sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw">
+              <img class="tarjeta__imagen" src="media/img/gpu.jpg"
+                   srcset="media/img/gpu-400.jpg 400w, media/img/gpu.jpg 800w"
+                   sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"
+                   alt="Tarjeta gráfica Gigabyte GeForce RTX 4070 Aero OC" width="800" height="600" loading="lazy">
+            </picture>
             <div class="tarjeta__cuerpo">
-              <h2 class="tarjeta__titulo">Nvidia RTX 4060</h2>
-              <p>450,00 €</p>
+              <h3 class="tarjeta__titulo">Gigabyte RTX 4070 Aero OC</h3>
+              <p>599,00 €</p>
               <button class="btn btn-primary boton-anadir" type="button"
-                      data-nombre="Nvidia RTX 4060" data-precio="450">Añadir a la cesta</button>
+                      data-nombre="Gigabyte RTX 4070 Aero OC" data-precio="599">Añadir a la cesta</button>
             </div>
           </article>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4">
           <article class="tarjeta">
-            <img class="tarjeta__imagen" src="img/productos/monitor.svg" alt="Monitor HP OMEN 27" width="400" height="300">
+            <picture>
+              <source type="image/webp"
+                      srcset="media/img/cpu-400.webp 400w, media/img/cpu.webp 800w"
+                      sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw">
+              <img class="tarjeta__imagen" src="media/img/cpu.jpg"
+                   srcset="media/img/cpu-400.jpg 400w, media/img/cpu.jpg 800w"
+                   sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"
+                   alt="Procesador Intel Core i7-12700KF" width="800" height="600" loading="lazy">
+            </picture>
             <div class="tarjeta__cuerpo">
-              <h2 class="tarjeta__titulo">Monitor HP OMEN 27</h2>
-              <p>347,99 €</p>
+              <h3 class="tarjeta__titulo">Intel Core i7-12700KF</h3>
+              <p>249,99 €</p>
               <button class="btn btn-primary boton-anadir" type="button"
-                      data-nombre="Monitor HP OMEN 27" data-precio="347.99">Añadir a la cesta</button>
+                      data-nombre="Intel Core i7-12700KF" data-precio="249.99">Añadir a la cesta</button>
             </div>
           </article>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4">
           <article class="tarjeta">
-            <img class="tarjeta__imagen" src="img/productos/auriculares.svg" alt="Auriculares Logitech G Pro X" width="400" height="300">
+            <picture>
+              <source type="image/webp"
+                      srcset="media/img/disipador-400.webp 400w, media/img/disipador.webp 800w"
+                      sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw">
+              <img class="tarjeta__imagen" src="media/img/disipador.jpg"
+                   srcset="media/img/disipador-400.jpg 400w, media/img/disipador.jpg 800w"
+                   sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"
+                   alt="Disipador de CPU Jonsbo CR-1100 ARGB" width="800" height="600" loading="lazy">
+            </picture>
             <div class="tarjeta__cuerpo">
-              <h2 class="tarjeta__titulo">Logitech G Pro X</h2>
-              <p>129,99 €</p>
+              <h3 class="tarjeta__titulo">Jonsbo CR-1100 ARGB</h3>
+              <p>39,99 €</p>
               <button class="btn btn-primary boton-anadir" type="button"
-                      data-nombre="Logitech G Pro X" data-precio="129.99">Añadir a la cesta</button>
+                      data-nombre="Jonsbo CR-1100 ARGB" data-precio="39.99">Añadir a la cesta</button>
             </div>
           </article>
         </div>
 
       </div>
     </section>
+
   </main>
 
   <!-- PIE DE PÁGINA -->
   <footer class="pie">
     <div class="container">
-      <p class="mb-0">&copy; 2026 ComponentesPC · Carlos Francisco Jaén Palacios (2º DAW)</p>
+      <p class="mb-1">&copy; 2026 ComponentesPC · Carlos Francisco Jaén Palacios (2º DAW)</p>
+      <!-- Las licencias CC BY y CC BY-SA obligan a citar al autor donde se usa la obra -->
+      <p class="pie__creditos mb-0">
+        Fotos: Jacek Halicki, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>
+        · Vídeo: Diego Alifano, <a href="https://creativecommons.org/licenses/by/3.0/deed.es">CC BY 3.0</a>
+        · Sonido: Kenney, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>
+      </p>
     </div>
   </footer>
 

@@ -35,6 +35,8 @@ function iniciarCesta() {
   const lista = document.getElementById("lista-cesta");
   const total = document.getElementById("total-cesta");
   const contador = document.getElementById("contador");
+  // El mismo <audio> de la sección multimedia suena al añadir un producto
+  const sonido = document.getElementById("sonido-cesta");
 
   document.querySelectorAll(".boton-anadir").forEach((boton) => {
     boton.addEventListener("click", () => {
@@ -50,6 +52,11 @@ function iniciarCesta() {
         cesta.push({ nombre, precio, cantidad: 1 });
       }
       pintarCesta();
+
+      // Lo rebobino para que suene aunque se pulse seguido.
+      // play() devuelve una promesa: si el navegador no deja reproducirlo, no pasa nada
+      sonido.currentTime = 0;
+      sonido.play().catch(() => {});
     });
   });
 
